@@ -1,0 +1,81 @@
+# STRUCT IN — Site (versão self-contained para GitHub Pages)
+
+Esta versão tem **TUDO embutido em cada arquivo HTML** — fontes, CSS, imagens.
+Você não precisa subir pasta `assets/`, nem nada além dos dois HTMLs.
+
+## Passo a passo · GitHub Pages
+
+### 1 · Criar o repositório
+1. Acesse https://github.com → botão verde **"New"** (canto superior direito)
+2. **Repository name:** `structin-site` (ou o nome que preferir)
+3. Marque **"Public"** (GitHub Pages grátis só funciona em repos públicos)
+4. Marque **"Add a README file"**
+5. Clique **"Create repository"**
+
+### 2 · Subir os arquivos
+1. Dentro do repositório, clique em **"Add file" → "Upload files"**
+2. Arraste os 2 arquivos deste pacote:
+   - `index.html`
+   - `manual-de-marca.html`
+3. Em "Commit changes", clique no botão verde **"Commit changes"**
+
+### 3 · Ativar o GitHub Pages
+1. No repositório, clique em **"Settings"** (engrenagem, barra superior)
+2. No menu lateral esquerdo, clique em **"Pages"**
+3. Em **"Branch"**, selecione **"main"** e pasta **"/ (root)"**
+4. Clique **"Save"**
+5. Aguarde 1-2 minutos
+
+### 4 · Acessar
+Seu site estará em:
+```
+https://SEU-USUARIO.github.io/structin-site/
+```
+
+O manual em:
+```
+https://SEU-USUARIO.github.io/structin-site/manual-de-marca.html
+```
+
+---
+
+## Por que esta versão funciona melhor para GitHub Pages?
+
+Os arquivos têm todas as imagens **embutidas em base64** dentro do próprio HTML.
+Não há referência a arquivos externos `assets/logo.png` que possam quebrar por
+problemas de case-sensitivity (Linux do GitHub trata `Logo.png` ≠ `logo.png`)
+ou pasta esquecida no upload.
+
+**Desvantagem:** os arquivos ficam grandes (~9 MB o site, ~3 MB o manual).
+Carrega bem para tráfego pequeno-médio, mas para tráfego alto vale subir a
+versão com pasta `assets/` (o outro zip que te entreguei).
+
+---
+
+## Quando atualizar conteúdo
+
+Sempre que precisar mexer (textos, fotos, novos projetos):
+1. Me chama — atualizo e te entrego nova versão
+2. No GitHub, vai em **"Add file" → "Upload files"** e arrasta os HTMLs novos
+3. Marque **"Replace existing files"**
+4. Commit → site atualiza em ~1 min
+
+---
+
+## Domínio próprio (Hostinger)
+
+Se preferir usar o domínio que comprou na Hostinger ao invés do
+`SEU-USUARIO.github.io/...`:
+
+1. Em **Settings → Pages** do repo, no campo **"Custom domain"**, digite seu domínio
+2. No hPanel da Hostinger, vá em **Domínios → seu-dominio → DNS**
+3. Adicione um registro **A** apontando para os IPs do GitHub Pages:
+   - `185.199.108.153`
+   - `185.199.109.153`
+   - `185.199.110.153`
+   - `185.199.111.153`
+4. Adicione um registro **CNAME** com nome `www` apontando para `SEU-USUARIO.github.io`
+5. Aguarde até 24h para propagar (geralmente é mais rápido)
+6. Volte no GitHub e marque **"Enforce HTTPS"**
+
+Pronto — seu domínio próprio + GitHub Pages funcionando juntos.
